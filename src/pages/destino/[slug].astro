@@ -4,6 +4,8 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import DetailHeader from "../../components/DetailHeader.astro";
 import GalleryViewer from "../../components/GalleryViewer.vue";
+import MapsLocation from "../../components/MapsLocation.astro";
+import RelatedCard from "../../components/RelatedCard.astro";
 import Footer from "../../components/Footer.astro";
 import { destinationsData } from "../../data/data";
 import type { Destination } from "../../types/Destination";
@@ -20,6 +22,11 @@ interface Props {
 }
 
 const { destination } = Astro.props;
+const otherDestinations = destinationsData.filter((item) => item.id !== destination.id);
+const nearbyDestinations = [
+	...otherDestinations.filter((item) => item.region === destination.region),
+	...otherDestinations.filter((item) => item.region !== destination.region),
+].slice(0, 3);
 ---
 
 <Layout
@@ -40,6 +47,28 @@ const { destination } = Astro.props;
 			images={destination.gallery}
 			title={destination.title}
 		/>
+		<MapsLocation mapsUrl={destination.mapsUrl} />
+		<section aria-labelledby="nearby-title" class="nearby-destinations pt-6 space-y-4">
+			<h2 id="nearby-title" class="font-bold text-lg text-slate-900 border-b border-slate-200/80 pb-3 flex items-center gap-2">
+				<i class="fa-solid fa-compass text-slate-700" aria-hidden="true"></i>
+				<span>Destinos cercanos en esta región</span>
+			</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{nearbyDestinations.map((nearby) => <RelatedCard destination={nearby} />)}
+			</div>
+		</section>
 	</main>
 	<Footer />
 </Layout>
+
+<style>
+	.nearby-destinations {
+		--color-slate-200: #e2e8f0;
+		--color-slate-400: #94a3b8;
+		--color-slate-500: #64748b;
+		--color-slate-700: #334155;
+		--color-slate-900: #0f172a;
+		--color-amber-500: #f59e0b;
+		--color-blue-600: #2563eb;
+	}
+</style>
