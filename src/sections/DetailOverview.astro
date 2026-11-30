@@ -1,0 +1,27 @@
+---
+import Review from "../components/Review.astro";
+import TechSpecs from "../components/TechSpecs.astro";
+import Tips from "../components/Tips.astro";
+import Activities from "../components/Activities.astro";
+import type { Destination } from "../types/Destination";
+
+interface Props {
+  destination: Destination;
+}
+
+const { destination } = Astro.props;
+---
+
+<div class="space-y-8">
+  <Review fullBody={destination.fullBody} />
+  <TechSpecs
+    season={destination.season}
+    budget={destination.budget}
+    duration={destination.duration}
+    weather={destination.weather}
+    ambience={destination.ambience}
+    transport={destination.transport}
+  />
+  <Tips tips={destination.tips} />
+  <Activities activities={destination.activities} />
+</div>

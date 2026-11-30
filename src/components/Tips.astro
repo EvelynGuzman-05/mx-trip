@@ -1,0 +1,22 @@
+---
+interface Props {
+  tips: string[];
+}
+
+const { tips } = Astro.props;
+---
+
+<div class="bg-amber-50/80 border border-amber-200/60 p-6 sm:p-8 rounded-3xl space-y-4">
+  <div class="font-bold text-base uppercase text-amber-900 flex items-center gap-2 border-b border-amber-200/60 pb-3">
+    <i class="fa-solid fa-lightbulb text-amber-600" aria-hidden="true"></i>
+    <span>Tips de Viajero</span>
+  </div>
+  <ul class="text-sm sm:text-base text-amber-900/80 space-y-2 font-medium">
+    {tips.map((tip) => (
+      <li class="flex items-center gap-2">
+        <i class="fa-solid fa-check text-amber-600" aria-hidden="true"></i>
+        <span>{tip}</span>
+      </li>
+    ))}
+  </ul>
+</div>

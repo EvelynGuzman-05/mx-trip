@@ -1,0 +1,63 @@
+---
+interface Props {
+  season: string;
+  budget: string;
+  duration: string;
+  weather: string;
+  ambience: string;
+  transport: string;
+}
+
+const { season, budget, duration, weather, ambience, transport } = Astro.props;
+---
+
+<div class="bg-white border border-slate-200/80 p-6 sm:p-8 rounded-3xl shadow-sm space-y-4">
+  <h3 class="font-bold text-base uppercase text-slate-900 tracking-wider border-b border-slate-100 pb-3 flex items-center gap-2">
+    <i class="fa-solid fa-clipboard-list text-blue-600" aria-hidden="true"></i>
+    <span>Ficha Técnica de Viaje</span>
+  </h3>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+    <div class="space-y-1">
+      <span class="text-slate-400 font-semibold block uppercase text-[10px] flex items-center gap-1">
+        <i class="fa-regular fa-calendar-check text-slate-400" aria-hidden="true"></i>
+        <span>Temporada Recomendada</span>
+      </span>
+      <span class="font-bold text-slate-800 text-base">{season}</span>
+    </div>
+    <div class="space-y-1">
+      <span class="text-slate-400 font-semibold block uppercase text-[10px] flex items-center gap-1">
+        <i class="fa-solid fa-wallet text-slate-400" aria-hidden="true"></i>
+        <span>Presupuesto Estimado</span>
+      </span>
+      <span class="font-bold text-slate-800 text-base">{budget}</span>
+    </div>
+    <div class="space-y-1">
+      <span class="text-slate-400 font-semibold block uppercase text-[10px] flex items-center gap-1">
+        <i class="fa-regular fa-clock text-slate-400" aria-hidden="true"></i>
+        <span>Duración Sugerida</span>
+      </span>
+      <span class="font-bold text-slate-800 text-base">{duration}</span>
+    </div>
+    <div class="space-y-1">
+      <span class="text-slate-400 font-semibold block uppercase text-[10px] flex items-center gap-1">
+        <i class="fa-solid fa-temperature-half text-slate-400" aria-hidden="true"></i>
+        <span>Clima Habitual</span>
+      </span>
+      <span class="font-bold text-slate-800 text-base">{weather}</span>
+    </div>
+    <div class="space-y-1">
+      <span class="text-slate-400 font-semibold block uppercase text-[10px] flex items-center gap-1">
+        <i class="fa-solid fa-users text-slate-400" aria-hidden="true"></i>
+        <span>Ambiente</span>
+      </span>
+      <span class="font-bold text-slate-800 text-base">{ambience}</span>
+    </div>
+    <div class="space-y-1">
+      <span class="text-slate-400 font-semibold block uppercase text-[10px] flex items-center gap-1">
+        <i class="fa-solid fa-bus text-slate-400" aria-hidden="true"></i>
+        <span>Medio de Transporte</span>
+      </span>
+      <span class="font-bold text-slate-800 text-base">{transport}</span>
+    </div>
+  </div>
+</div>
