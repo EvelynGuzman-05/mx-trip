@@ -77,3 +77,19 @@ export function toggleFavoritesView(): void {
     );
   }
 }
+
+export function resetCatalogFilters(): void {
+  searchQuery.value = "";
+  currentCategory.value = "all";
+  showingFavoritesOnly.value = false;
+  currentPage.value = 1;
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent("category-changed", { detail: "all" })
+    );
+    window.dispatchEvent(
+      new CustomEvent("toggle-favorites-view", { detail: false })
+    );
+  }
+}

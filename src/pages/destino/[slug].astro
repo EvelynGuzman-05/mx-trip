@@ -1,10 +1,80 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import DetailHeader from "../../components/DetailHeader.astro";
+import GalleryViewer from "../../components/GalleryViewer.vue";
+import MapsLocation from "../../components/MapsLocation.astro";
+import RelatedCard from "../../components/RelatedCard.astro";
+import DetailOverview from "../../sections/DetailOverview.astro";
+import Footer from "../../components/Footer.astro";
+import { destinationsData } from "../../data/data";
+import type { Destination } from "../../types/Destination";
 
 export const getStaticPaths = (async () => {
-    return [];
+	return destinationsData.map((destination) => ({
+		params: { slug: destination.slug },
+		props: { destination },
+	}));
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.params;
+interface Props {
+	destination: Destination;
+}
+
+const { destination } = Astro.props;
+const otherDestinations = destinationsData.filter((item) => item.id !== destination.id);
+const nearbyDestinations = [
+	...otherDestinations.filter((item) => item.region === destination.region),
+	...otherDestinations.filter((item) => item.region !== destination.region),
+].slice(0, 3);
 ---
+
+<Layout
+	title={`${destination.title} - MX TRIP`}
+	description={destination.shortDescription}
+	keywords={`MX TRIP, ${destination.title}, ${destination.location}, ${destination.categoryName}`}
+>
+	<Nav />
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full grow flex flex-col gap-8">
+		<DetailHeader
+			id={destination.id}
+			title={destination.title}
+			location={destination.location}
+			rating={destination.rating}
+		/>
+		<GalleryViewer
+			client:load
+			images={destination.gallery}
+			title={destination.title}
+		/>
+		<DetailOverview destination={destination} />
+		<MapsLocation mapsUrl={destination.mapsUrl} />
+		<section aria-labelledby="nearby-title" class="nearby-destinations pt-6 space-y-4">
+			<h2 id="nearby-title" class="font-bold text-lg text-slate-900 border-b border-slate-200/80 pb-3 flex items-center gap-2">
+				<i class="fa-solid fa-compass text-slate-700" aria-hidden="true"></i>
+				<span>Destinos cercanos en esta región</span>
+			</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{nearbyDestinations.map((nearby) => <RelatedCard destination={nearby} />)}
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<script>
+	window.scrollTo({ top: 0, behavior: "instant" });
+</script>
+
+<style>
+	.nearby-destinations {
+		--color-slate-200: #e2e8f0;
+		--color-slate-400: #94a3b8;
+		--color-slate-500: #64748b;
+		--color-slate-700: #334155;
+		--color-slate-900: #0f172a;
+		--color-amber-500: #f59e0b;
+		--color-blue-600: #2563eb;
+	}
+</style>

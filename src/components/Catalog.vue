@@ -24,7 +24,9 @@ watch(showingFavoritesOnly, () => {
 });
 
 watch(totalPages, (nextTotalPages) => {
-  if (nextTotalPages > 0 && currentPage.value > nextTotalPages) {
+  if (nextTotalPages === 0) {
+    currentPage.value = 1;
+  } else if (currentPage.value > nextTotalPages) {
     currentPage.value = nextTotalPages;
   }
 });

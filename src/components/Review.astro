@@ -1,0 +1,15 @@
+---
+interface Props {
+  fullBody: string;
+}
+
+const { fullBody } = Astro.props;
+---
+
+<div class="bg-white border border-slate-200/80 p-6 sm:p-8 rounded-3xl shadow-sm space-y-4">
+  <h2 class="font-bold text-base uppercase text-slate-900 tracking-wider border-b border-slate-100 pb-3 flex items-center gap-2">
+    <i class="fa-solid fa-align-left text-blue-600" aria-hidden="true"></i>
+    <span>Reseña del Destino</span>
+  </h2>
+  <p class="text-slate-600 text-base sm:text-lg leading-relaxed">{fullBody}</p>
+</div>

@@ -23,3 +23,18 @@ import EmptyState from "../components/EmptyState.astro";
 	</main>
 	<Footer />
 </Layout>
+
+<script>
+	import {
+		resetCatalogFilters,
+		toggleFavoritesView,
+	} from "../stores/catalogStore";
+
+	const params = new URLSearchParams(window.location.search);
+	resetCatalogFilters();
+	if (params.get("favoritos") === "1") {
+		toggleFavoritesView();
+	}
+
+	window.scrollTo({ top: 0, behavior: "instant" });
+</script>
