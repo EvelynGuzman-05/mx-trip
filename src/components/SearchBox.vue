@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { searchQuery } from "../stores/catalogStore";
+import { computed, ref } from "vue";
+import { clearSearchQuery, searchQuery } from "../stores/catalogStore";
 
-const searchInput = ref<HTMLInputElement | null>(null);
+const inputRef = ref<HTMLInputElement | null>(null);
+const hasValidSearch = computed(() => searchQuery.value.trim().length > 0);
 
 function clearSearch(): void {
-  searchQuery.value = "";
-  searchInput.value?.focus();
+  clearSearchQuery();
+  inputRef.value?.focus();
 }
 </script>
 
@@ -20,7 +21,7 @@ function clearSearch(): void {
       </span>
       <input
         id="search-input"
-        ref="searchInput"
+        ref="inputRef"
         v-model="searchQuery"
         type="text"
         aria-label="Buscar destino o categoría"
@@ -28,14 +29,14 @@ function clearSearch(): void {
         class="w-full min-w-0 bg-transparent text-slate-900 text-base focus:outline-none px-2 py-1.5 placeholder-slate-500 font-medium"
       />
       <button
-        v-if="searchQuery.trim()"
+        v-if="hasValidSearch"
         id="clear-search"
         type="button"
         aria-label="Limpiar búsqueda"
         class="text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg w-7 h-7 flex items-center justify-center mr-1 transition-all"
         @click="clearSearch"
       >
-        X
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
     </div>
   </div>

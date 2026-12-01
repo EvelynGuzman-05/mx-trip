@@ -6,6 +6,11 @@ export const favorites = ref<string[]>([]);
 export const showingFavoritesOnly = ref<boolean>(false);
 export const currentPage = ref(1);
 
+export function clearSearchQuery(): void {
+  searchQuery.value = "";
+  currentPage.value = 1;
+}
+
 export function initStore(): void {
   if (typeof window !== "undefined") {
     try {
