@@ -7,6 +7,11 @@ export const favorites = ref<string[]>([]);
 export const showingFavoritesOnly = ref<boolean>(false);
 export const currentPage = ref(1);
 
+export function clearSearchQuery(): void {
+  searchQuery.value = "";
+  currentPage.value = 1;
+}
+
 export const filteredDestinations = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   return destinationsData.filter((destination) => {
