@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, watch } from "vue";
 import { ITEMS_PER_PAGE } from "../data/data";
 import {
+  currentCategory,
   currentPage,
   filteredDestinations,
   initStore,
@@ -19,7 +20,7 @@ const paginatedDestinations = computed(() => {
   return filteredDestinations.value.slice(start, start + ITEMS_PER_PAGE);
 });
 
-watch(showingFavoritesOnly, () => {
+watch([showingFavoritesOnly, currentCategory], () => {
   currentPage.value = 1;
 });
 
@@ -60,6 +61,11 @@ const handleViewToggled = (event: Event) => {
   showingFavoritesOnly.value = customEvent.detail;
 };
 
+const handleCategoryChanged = (event: Event) => {
+  const customEvent = event as CustomEvent<string>;
+  currentCategory.value = customEvent.detail;
+};
+
 const handleStorage = (event: StorageEvent) => {
   if (event.key === "destinos_favs_hi") {
     initStore();
@@ -70,12 +76,14 @@ onMounted(() => {
   initStore();
   window.addEventListener("favorites-updated", handleFavoritesUpdated);
   window.addEventListener("toggle-favorites-view", handleViewToggled);
+  window.addEventListener("category-changed", handleCategoryChanged);
   window.addEventListener("storage", handleStorage);
 });
 
 onUnmounted(() => {
   window.removeEventListener("favorites-updated", handleFavoritesUpdated);
   window.removeEventListener("toggle-favorites-view", handleViewToggled);
+  window.removeEventListener("category-changed", handleCategoryChanged);
   window.removeEventListener("storage", handleStorage);
 });
 </script>
