@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, watch } from "vue";
 import { destinationsData, ITEMS_PER_PAGE } from "../data/data";
 import {
+  currentPage,
   favorites,
   initStore,
   searchQuery,
@@ -9,8 +10,6 @@ import {
 } from "../stores/catalogStore";
 import DestinationCard from "./DestinationCard.vue";
 import PaginationControls from "./PaginationControls.vue";
-
-const currentPage = ref(1);
 
 const filteredDestinations = computed(() => {
   let list = destinationsData;
