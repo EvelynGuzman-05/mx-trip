@@ -1,0 +1,22 @@
+---
+interface Props {
+  activities: string[];
+}
+
+const { activities } = Astro.props;
+---
+
+<div class="bg-white border border-slate-200/80 p-6 sm:p-8 rounded-3xl shadow-sm space-y-4">
+  <h3 class="font-bold text-base uppercase text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+    <i class="fa-solid fa-square-check text-blue-600" aria-hidden="true"></i>
+    <span>Checklist Actividades Sugeridas</span>
+  </h3>
+  <ul class="text-sm sm:text-base text-slate-700 space-y-3 font-medium">
+    {activities.map((activity) => (
+      <li class="flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-blue-600 text-lg" aria-hidden="true"></i>
+        <span>{activity}</span>
+      </li>
+    ))}
+  </ul>
+</div>

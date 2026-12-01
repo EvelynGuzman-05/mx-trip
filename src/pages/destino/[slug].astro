@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import DetailHeader from "../../components/DetailHeader.astro";
 import GalleryViewer from "../../components/GalleryViewer.vue";
+import DetailOverview from "../../sections/DetailOverview.astro";
 import Footer from "../../components/Footer.astro";
 import { destinationsData } from "../../data/data";
 import type { Destination } from "../../types/Destination";
@@ -40,6 +41,7 @@ const { destination } = Astro.props;
 			images={destination.gallery}
 			title={destination.title}
 		/>
+		<DetailOverview destination={destination} />
 	</main>
 	<Footer />
 </Layout>
