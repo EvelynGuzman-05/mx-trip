@@ -36,7 +36,7 @@ const nearbyDestinations = [
 	keywords={`MX TRIP, ${destination.title}, ${destination.location}, ${destination.categoryName}`}
 >
 	<Nav />
-	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full grow space-y-8">
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full grow flex flex-col gap-8">
 		<DetailHeader
 			id={destination.id}
 			title={destination.title}
@@ -62,6 +62,10 @@ const nearbyDestinations = [
 	</main>
 	<Footer />
 </Layout>
+
+<script>
+	window.scrollTo({ top: 0, behavior: "instant" });
+</script>
 
 <style>
 	.nearby-destinations {
