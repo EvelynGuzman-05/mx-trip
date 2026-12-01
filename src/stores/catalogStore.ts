@@ -15,7 +15,14 @@ export function clearSearchQuery(): void {
 export const filteredDestinations = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   return destinationsData.filter((destination) => {
-    if (showingFavoritesOnly.value && !favorites.value.includes(destination.id)) {
+    if (showingFavoritesOnly.value) {
+      if (!favorites.value.includes(destination.id)) {
+        return false;
+      }
+    } else if (
+      currentCategory.value !== "all" &&
+      destination.category !== currentCategory.value
+    ) {
       return false;
     }
 
@@ -46,6 +53,8 @@ export function initStore(): void {
 export function setCategory(categoryId: string): void {
   currentCategory.value = categoryId;
   showingFavoritesOnly.value = false;
+  searchQuery.value = "";
+  currentPage.value = 1;
   if (typeof window !== "undefined") {
     window.dispatchEvent(
       new CustomEvent("category-changed", { detail: categoryId })
