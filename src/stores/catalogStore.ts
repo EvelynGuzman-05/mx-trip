@@ -1,10 +1,31 @@
-import { ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { destinationsData } from "../data/data";
 
 export const searchQuery = ref("");
 export const currentCategory = ref<string>("all");
 export const favorites = ref<string[]>([]);
 export const showingFavoritesOnly = ref<boolean>(false);
 export const currentPage = ref(1);
+
+export const filteredDestinations = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase();
+  return destinationsData.filter((destination) => {
+    if (showingFavoritesOnly.value && !favorites.value.includes(destination.id)) {
+      return false;
+    }
+
+    return (
+      query === "" ||
+      destination.title.toLowerCase().includes(query) ||
+      destination.location.toLowerCase().includes(query) ||
+      destination.categoryName.toLowerCase().includes(query)
+    );
+  });
+});
+
+watch(searchQuery, () => {
+  currentPage.value = 1;
+});
 
 export function initStore(): void {
   if (typeof window !== "undefined") {

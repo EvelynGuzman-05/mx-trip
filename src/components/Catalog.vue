@@ -1,35 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, watch } from "vue";
-import { destinationsData, ITEMS_PER_PAGE } from "../data/data";
+import { ITEMS_PER_PAGE } from "../data/data";
 import {
   currentPage,
-  favorites,
+  filteredDestinations,
   initStore,
-  searchQuery,
   showingFavoritesOnly,
 } from "../stores/catalogStore";
 import DestinationCard from "./DestinationCard.vue";
 import PaginationControls from "./PaginationControls.vue";
-
-const filteredDestinations = computed(() => {
-  let list = destinationsData;
-
-  if (showingFavoritesOnly.value) {
-    list = list.filter((item) => favorites.value.includes(item.id));
-  }
-
-  const query = searchQuery.value.trim().toLowerCase();
-  if (query !== "") {
-    list = list.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query) ||
-        item.location.toLowerCase().includes(query) ||
-        item.categoryName.toLowerCase().includes(query)
-    );
-  }
-
-  return list;
-});
 
 const totalPages = computed(() =>
   Math.ceil(filteredDestinations.value.length / ITEMS_PER_PAGE)
@@ -40,7 +19,7 @@ const paginatedDestinations = computed(() => {
   return filteredDestinations.value.slice(start, start + ITEMS_PER_PAGE);
 });
 
-watch([searchQuery, showingFavoritesOnly], () => {
+watch(showingFavoritesOnly, () => {
   currentPage.value = 1;
 });
 
