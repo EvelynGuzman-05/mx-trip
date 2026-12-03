@@ -37,6 +37,10 @@ const syncState = () => {
 };
 
 const handleClick = () => {
+  if (typeof window !== "undefined" && window.location.pathname !== "/") {
+    window.location.href = "/?favoritos=1";
+    return;
+  }
   toggleFavoritesView();
   syncState();
 };

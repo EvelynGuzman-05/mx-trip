@@ -43,7 +43,10 @@ export function initStore(): void {
   if (typeof window !== "undefined") {
     try {
       const stored = localStorage.getItem("destinos_favs_hi");
-      favorites.value = stored ? JSON.parse(stored) : [];
+      const parsed: unknown = stored ? JSON.parse(stored) : [];
+      favorites.value = Array.isArray(parsed)
+        ? Array.from(new Set(parsed.filter((item): item is string => typeof item === "string")))
+        : [];
     } catch {
       favorites.value = [];
     }
@@ -67,7 +70,8 @@ export function setCategory(categoryId: string): void {
 
 export function toggleFavorite(id: string): void {
   const index = favorites.value.indexOf(id);
-  if (index > -1) {
+  const wasFavorite = index > -1;
+  if (wasFavorite) {
     favorites.value.splice(index, 1);
   } else {
     favorites.value.push(id);
@@ -78,12 +82,23 @@ export function toggleFavorite(id: string): void {
     window.dispatchEvent(
       new CustomEvent("favorites-updated", { detail: favorites.value })
     );
+    window.dispatchEvent(
+      new CustomEvent("show-toast", {
+        detail: wasFavorite ? "Eliminado de Favoritos" : "Guardado en Favoritos",
+      })
+    );
   }
 }
 
 export function toggleFavoritesView(): void {
   showingFavoritesOnly.value = true;
+  currentCategory.value = "all";
+  searchQuery.value = "";
+  currentPage.value = 1;
   if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent("category-changed", { detail: "all" })
+    );
     window.dispatchEvent(
       new CustomEvent("toggle-favorites-view", {
         detail: true,

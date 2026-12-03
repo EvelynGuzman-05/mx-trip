@@ -48,12 +48,13 @@ onMounted(() => {
         @click.stop.prevent="toggleFavorite(destination.id)"
       >
         <i
-          :class="
-            isFavorite
-              ? 'fa-solid fa-heart text-red-500'
-              : 'fa-regular fa-heart text-slate-700'
-          "
-          class="text-sm"
+          v-if="isFavorite"
+          class="fa-solid fa-heart text-red-500 text-sm"
+          aria-hidden="true"
+        ></i>
+        <i
+          v-else
+          class="fa-regular fa-heart text-slate-700 text-sm"
           aria-hidden="true"
         ></i>
       </button>

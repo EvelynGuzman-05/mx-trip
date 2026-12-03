@@ -34,6 +34,7 @@ onUnmounted(() => {
 
 <template>
   <button
+    :key="isFavorite ? 'fav' : 'unfav'"
     type="button"
     :aria-pressed="isFavorite"
     :aria-label="
@@ -50,11 +51,13 @@ onUnmounted(() => {
     @click="toggleFavorite(destinationId)"
   >
     <i
-      :class="
-        isFavorite
-          ? 'fa-solid fa-heart text-red-500'
-          : 'fa-regular fa-heart text-slate-700'
-      "
+      v-if="isFavorite"
+      class="fa-solid fa-heart text-red-500"
+      aria-hidden="true"
+    ></i>
+    <i
+      v-else
+      class="fa-regular fa-heart text-slate-700"
       aria-hidden="true"
     ></i>
     <span>{{ isFavorite ? "En Favoritos" : "Guardar en Favoritos" }}</span>
