@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import type { Destination } from "../types/Destination";
 import { favorites, initStore, toggleFavorite } from "../stores/catalogStore";
 
@@ -7,12 +7,15 @@ const props = defineProps<{
   destination: Destination;
 }>();
 
-const isFavorite = computed(() =>
-  favorites.value.includes(props.destination.id)
+const isMounted = ref(false);
+
+const isFavorite = computed(
+  () => isMounted.value && favorites.value.includes(props.destination.id)
 );
 
 onMounted(() => {
   initStore();
+  isMounted.value = true;
 });
 </script>
 
