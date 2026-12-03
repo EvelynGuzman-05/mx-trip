@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import type { Destination } from "../types/Destination";
 import { favorites, initStore, toggleFavorite } from "../stores/catalogStore";
 
@@ -7,12 +7,15 @@ const props = defineProps<{
   destination: Destination;
 }>();
 
-const isFavorite = computed(() =>
-  favorites.value.includes(props.destination.id)
+const isMounted = ref(false);
+
+const isFavorite = computed(
+  () => isMounted.value && favorites.value.includes(props.destination.id)
 );
 
 onMounted(() => {
   initStore();
+  isMounted.value = true;
 });
 </script>
 
@@ -48,12 +51,13 @@ onMounted(() => {
         @click.stop.prevent="toggleFavorite(destination.id)"
       >
         <i
-          :class="
-            isFavorite
-              ? 'fa-solid fa-heart text-red-500'
-              : 'fa-regular fa-heart text-slate-700'
-          "
-          class="text-sm"
+          v-if="isFavorite"
+          class="fa-solid fa-heart text-red-500 text-sm"
+          aria-hidden="true"
+        ></i>
+        <i
+          v-else
+          class="fa-regular fa-heart text-slate-700 text-sm"
           aria-hidden="true"
         ></i>
       </button>

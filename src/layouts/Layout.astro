@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import ToastNotification from "../components/ToastNotification.vue";
 
 interface Props {
 	title: string;
@@ -39,6 +40,7 @@ const { title, description, keywords, author = "MX TRIP" } = Astro.props;
 		/>
 	</head>
 	<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
+		<ToastNotification client:load />
 		<slot />
 	</body>
 </html>
