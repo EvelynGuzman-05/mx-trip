@@ -6,7 +6,9 @@ import {
   currentPage,
   filteredDestinations,
   initStore,
+  resetCatalogFilters,
   showingFavoritesOnly,
+  toggleFavoritesView,
 } from "../stores/catalogStore";
 import DestinationCard from "./DestinationCard.vue";
 import PaginationControls from "./PaginationControls.vue";
@@ -74,6 +76,12 @@ const handleStorage = (event: StorageEvent) => {
 
 onMounted(() => {
   initStore();
+  resetCatalogFilters();
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("favoritos") === "1") {
+    toggleFavoritesView();
+  }
+
   window.addEventListener("favorites-updated", handleFavoritesUpdated);
   window.addEventListener("toggle-favorites-view", handleViewToggled);
   window.addEventListener("category-changed", handleCategoryChanged);
@@ -92,7 +100,7 @@ onUnmounted(() => {
   <section aria-label="Catálogo de destinos" class="relative">
     <div v-if="totalPages > 0" class="space-y-8">
       <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
       >
         <DestinationCard
           v-for="destination in paginatedDestinations"
